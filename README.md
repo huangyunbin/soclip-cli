@@ -1,10 +1,10 @@
 # soclip
 
-**TikTok / Instagram / X / Facebook video download API — as a CLI.**
+**TikTok / YouTube / Instagram / X / Facebook video download API — as a CLI.**
 
 Give it a social video URL, get direct media links and metadata back. No yt-dlp to host, no proxies, no scraping stack.
 
-[Website](https://soclip.dev) · [Docs](https://soclip.dev/docs) · [Get 500 free credits](https://soclip.dev) · [npm](https://www.npmjs.com/package/soclip-cli)
+[Website](https://soclip.dev) · [Docs](https://soclip.dev/docs) · [Guides](https://soclip.dev/guides) · [Pricing](https://soclip.dev/pricing) · [Get 500 free credits](https://soclip.dev) · [npm](https://www.npmjs.com/package/soclip-cli)
 
 [![npm](https://img.shields.io/npm/v/soclip-cli.svg)](https://www.npmjs.com/package/soclip-cli)
 [![license](https://img.shields.io/npm/l/soclip-cli.svg)](./LICENSE)
@@ -25,7 +25,7 @@ yt-dlp is excellent on a laptop. In a worker, a bot, or an MCP tool it means mai
 
 ## Setup API Key
 
-Get your API key at [https://soclip.dev](https://soclip.dev) (GitHub login), then save it:
+Get your API key at [https://soclip.dev](https://soclip.dev) (Google or GitHub login — 500 free credits on signup), then save it:
 
 ```bash
 soclip config set-key <your-api-key>
@@ -123,10 +123,15 @@ soclip "https://www.tiktok.com/@tiktok/video/7106594312292453675" --json
 
 ## Supported Platforms
 
-- **TikTok** (Videos, Slides)
-- **Instagram** (Reels, Posts)
-- **X / Twitter** (Videos, GIFs)
-- **Facebook** (Videos, Reels)
+| Platform | Supported Content | Output | API Page |
+| --- | --- | --- | --- |
+| **TikTok** | Videos, Photo Slides | Watermark-free HD/SD MP4 + MP3 audio | [TikTok API](https://soclip.dev/api/tiktok-video-download-api) |
+| **YouTube** | Videos & Shorts | Up to 1080p MP4 + MP3 audio (valid ~1h) | [YouTube API](https://soclip.dev/api/youtube-video-download-api) |
+| **Instagram** | Public Reels, Posts, Carousels, `/share/` | HD/SD MP4 & original carousel images | [Instagram API](https://soclip.dev/api/instagram-video-download-api) |
+| **X (Twitter)** | Video & GIF tweets (`x.com` / `twitter.com`) | HD/SD MP4 + tweet text & `@handle` | [Twitter (X) API](https://soclip.dev/api/twitter-video-download-api) |
+| **Facebook** | Public Reels, Videos, `fb.watch`, `/share/` | Downloadable HD/SD MP4 | [Facebook API](https://soclip.dev/api/facebook-video-download-api) |
+
+> Failed extractions (private/deleted posts, YouTube live streams, Instagram Stories) cost 0 credits — credits are refunded automatically.
 
 ## HTTP API
 
@@ -136,10 +141,17 @@ Same account, same key:
 curl -X POST https://api.soclip.dev/v1/media \
   -H "Authorization: Bearer sc_live_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{"url":"https://www.tiktok.com/@tiktok/video/7106594312292453675"}'
+  -d '{"url":"https://www.youtube.com/watch?v=jNQXAC9IVRw"}'
 ```
 
-Landing pages: [TikTok](https://soclip.dev/api/tiktok-video-download-api) · [Instagram](https://soclip.dev/api/instagram-video-download-api)
+## Guides & Integrations
+
+- [Fix yt-dlp "Sign in to confirm you're not a bot" on a Server](https://soclip.dev/guides/yt-dlp-youtube-sign-in-confirm-not-a-bot)
+- [Self-Hosted yt-dlp vs Video Download API: Cost Breakdown](https://soclip.dev/guides/yt-dlp-vs-video-download-api)
+- [Download YouTube MP4 & MP3 in Python Without yt-dlp](https://soclip.dev/guides/download-youtube-video-mp4-mp3-python)
+- [Transcribe YouTube, TikTok & Instagram Videos with Whisper](https://soclip.dev/guides/transcribe-youtube-tiktok-instagram-videos-whisper)
+- [n8n Audio Extraction & Transcription Workflow](https://soclip.dev/guides/n8n-youtube-video-audio-transcription-workflow)
+- [All Developer Guides](https://soclip.dev/guides)
 
 ## Pricing
 

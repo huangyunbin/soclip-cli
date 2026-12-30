@@ -1,7 +1,7 @@
 {
   "name": "soclip-cli",
   "version": "0.3.0",
-  "description": "TikTok / Instagram / X / Facebook video download API CLI — direct links and metadata. Hosted alternative to running yt-dlp yourself.",
+  "description": "TikTok / YouTube / Instagram / X / Facebook video download API CLI — direct links and metadata. Hosted alternative to running yt-dlp yourself.",
   "homepage": "https://soclip.dev",
   "repository": {
     "type": "git",
@@ -12,6 +12,9 @@
   },
   "license": "MIT",
   "keywords": [
+    "youtube",
+    "youtube-api",
+    "youtube-downloader",
     "tiktok",
     "instagram",
     "tiktok-api",
@@ -22,6 +25,7 @@
     "api",
     "cli",
     "soclip",
+    "twitter",
     "facebook"
   ],
   "engines": {
